@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Danielli Eggeria Noir Countdown</title>
+
+<style>
+    :root {
+        --gold: #d4af37;
+        --bg: #000000;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background: var(--bg);
+        color: var(--gold);
+        font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .wrapper {
+        width: 100%;
+        max-width: 480px;
+        padding: 24px 16px 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .brand {
+        font-family: "Cinzel", serif;
+        font-size: 1.4rem;
+        letter-spacing: 2px;
+        margin-bottom: 4px;
+    }
+
+    .subline {
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+
+    .headline {
+        font-size: 1rem;
+        margin-top: 12px;
+        opacity: 0.9;
+    }
+
+    .timer {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .time-block {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(212, 175, 55, 0.55);
+        border-radius: 12px;
+        padding: 10px 8px;
+        min-width: 68px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .time-value {
+        font-size: 1.4rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    .time-label {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        margin-top: 4px;
+        opacity: 0.8;
+        letter-spacing: 1px;
+    }
+
+    .status {
+        margin-top: 10px;
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+
+    .hoodie-wrap {
+        margin-top: 10px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .hoodie {
+        max-width: 260px;
+        width: 70%;
+        height: auto;
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    }
+
+    .description {
+        margin-top: 14px;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        opacity: 0.9;
+        padding: 0 10px;
+    }
+
+    .button {
+        margin-top: 20px;
+        padding: 12px 18px;
+        background: transparent;
+        border: 1px solid var(--gold);
+        border-radius: 12px;
+        color: var(--gold);
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .button:hover {
+        background: rgba(212, 175, 55, 0.15);
+    }
+
+    .note {
+        margin-top: 8px;
+        font-size: 0.75rem;
+        opacity: 0.65;
+    }
+
+    @media (min-width: 600px) {
+        .time-value {
+            font-size: 1.6rem;
+        }
+        .hoodie {
+            max-width: 300px;
+        }
+    }
+</style>
+</head>
+
+<body>
+<div class="wrapper">
+    <div>
+        <div class="brand">DANIELLI EGGERIA NOIR</div>
+        <div class="subline">Limited Drop • 07. April 2026 • 18:00</div>
+        <div class="headline">Neue Kollektion erscheint in:</div>
+    </div>
+
+    <div class="timer" id="timer">
+        <div class="time-block">
+            <div class="time-value" id="days">000</div>
+            <div class="time-label">Tage</div>
+        </div>
+        <div class="time-block">
+            <div class="time-value" id="hours">00</div>
+            <div class="time-label">Stunden</div>
+        </div>
+        <div class="time-block">
+            <div class="time-value" id="minutes">00</div>
+            <div class="time-label">Minuten</div>
+        </div>
+        <div class="time-block">
+            <div class="time-value" id="seconds">00</div>
+            <div class="time-label">Sekunden</div>
+        </div>
+    </div>
+
+    <div class="status" id="statusText"></div>
+
+    <div class="hoodie-wrap">
+        <img src="Image.png" alt="Danielli Eggeria Noir Hoodie" class="hoodie">
+    </div>
+
+    <div class="description">
+        Die Danielli Eggeria Noir Kollektion steht für Eleganz, Stärke und zeitlosen Stil.  
+        Dieses Design wurde persönlich von <b>Daniel Egger</b> entwickelt – mit Liebe zum Detail und dem Anspruch,
+        ein luxuriöses Statement Piece zu schaffen.  
+        <br><br>
+        Danke für deinen Download und deine Unterstützung dieser neuen Vision.
+    </div>
+
+    <button id="reminderBtn" class="button">Kalender-Erinnerung setzen</button>
+
+    <div class="note">
+        Nach dem Klick bitte auf „Öffnen in Kalender“ tippen.
+    </div>
+</div>
+
+<script>
+    // Launch: 7. April 2026, 18:00 Uhr
+    const targetDate = new Date("2026-04-07T18:00:00").getTime();
+
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+    const statusText = document.getElementById("statusText");
+
+    function updateCountdown() {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+            daysEl.textContent = "000";
+            hoursEl.textContent = "00";
+            minutesEl.textContent = "00";
+            secondsEl.textContent = "00";
+            statusText.textContent = "Drop ist jetzt LIVE.";
+            return;
+        }
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / (60 * 60 * 24));
+        const hours = Math.floor((totalSeconds % (60 * 60 * 24)) / (60 * 60));
+        const minutes = Math.floor((totalSeconds % (60 * 60)) / 60);
+        const seconds = totalSeconds % 60;
+
+        daysEl.textContent = String(days).padStart(3, "0");
+        hoursEl.textContent = String(hours).padStart(2, "0");
+        minutesEl.textContent = String(minutes).padStart(2, "0");
+        secondsEl.textContent = String(seconds).padStart(2, "0");
+
+        statusText.textContent = "Countdown bis zum Launch.";
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Kalender direkt öffnen (beste Lösung auf iOS)
+    document.getElementById("reminderBtn").addEventListener("click", function () {
+        const icsContent =
+`BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Danielli Eggeria Noir//Drop Reminder//DE
+BEGIN:VEVENT
+UID:${Date.now()}@daniellieggerianoir
+DTSTAMP:20250101T000000Z
+DTSTART:20260407T160000Z
+DTEND:20260407T170000Z
+SUMMARY:Danielli Eggeria Noir Drop
+DESCRIPTION:Der Limited Drop von Danielli Eggeria Noir startet jetzt.
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Der Drop startet jetzt.
+END:VALARM
+END:VEVENT
+END:VCALENDAR`;
+
+        const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+
+        // Direkt zur Datei navigieren -> Safari öffnet Kalender-Vorschau
+        window.location.href = url;
+
+        // Speicher wieder freigeben
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+    });
+</script>
+
+</body>
+</html>
